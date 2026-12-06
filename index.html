@@ -92,7 +92,8 @@ dialog::backdrop{background:rgba(15,25,40,.45)}
 .pvbar .chk{margin:0!important}
 .pvbar select{border:1px solid var(--line);border-radius:8px;padding:6px 8px}
 .pvinfo{font-size:13px;color:var(--mute)}.pvinfo.bad{color:#b3261e;font-weight:600}
-.stage{flex:1;overflow:auto;background:#7d8791;padding:18px;display:flex;justify-content:center;align-items:flex-start}
+.stage{flex:1;overflow:auto;background:#7d8791;padding:18px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.pnum{color:#fff;font-size:13px;margin-bottom:-12px}
 .pbox{position:relative;flex:none;box-shadow:0 6px 24px rgba(0,0,0,.35);background:#fff}
 .paper{position:absolute;left:0;top:0;transform-origin:0 0;background:#fff;padding:8mm;width:420mm;min-height:297mm}
 
@@ -104,14 +105,16 @@ dialog::backdrop{background:rgba(15,25,40,.45)}
 .sheet th,.sheet td{border:.7pt solid #444;padding:0;vertical-align:top}
 .sheet th{background:#efefef;font-weight:700;text-align:center;padding:.7mm;font-size:.9em}
 .sheet tr.dr td{text-align:center;font-weight:700;padding:.5mm;font-size:.9em}
-.sheet td.o{color:#777;background:#f7f7f7}.sheet td.o .i{color:#000}
+.sheet td.o{color:#777;background:#f7f7f7}
 .sheet .i{padding:.8mm 1.1mm;border-bottom:.4pt solid #9a9a9a;border-left:1.3mm solid var(--cc);background:var(--cb)}
 .sheet .i:last-child{border-bottom:0}
 .sheet.nocol .i{border-left:0;background:none}
 .sheet .lg{display:flex;flex-wrap:wrap;gap:1mm 5mm;margin-top:2mm;font-size:.82em}
 .sheet .lg span{display:inline-flex;align-items:center;gap:1.5mm}
 .sheet .lg i{width:3.5mm;height:3.5mm;border-left:1.3mm solid var(--cc);background:var(--cb);display:inline-block;border-top:.3pt solid #bbb;border-right:.3pt solid #bbb;border-bottom:.3pt solid #bbb}
-.sheet tr{break-inside:avoid}
+.sheet tr,.sheet tbody{break-inside:avoid}
+.sheet .pg{width:100%}
+.sheet tr.ir td{height:2.6em}
 
 @media (max-width:820px){
  .grid{grid-template-columns:minmax(0,1fr)}
@@ -127,6 +130,7 @@ dialog::backdrop{background:rgba(15,25,40,.45)}
  html,body{background:#fff}
  body>*{display:none!important}
  #sheet{display:block!important;position:static}
+ #sheet .pg+.pg{break-before:page;page-break-before:always}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
@@ -204,6 +208,8 @@ dialog::backdrop{background:rgba(15,25,40,.45)}
 <dialog id="prev">
  <div class="pvbar">
   <b>Перегляд аркуша А3 (альбомна)</b>
+  <label class="chk">Аркушів <select id="oPg"><option value="2">2 (двосторонній друк)</option><option value="1">1</option></select></label>
+  <label class="chk" id="oSpL">Розрив після <select id="oSp"></select></label>
   <label class="chk">Шрифт <select id="oFs"></select></label>
   <label class="chk"><input type="checkbox" id="oCol"> Кольори категорій</label>
   <label class="chk"><input type="checkbox" id="oLg"> Легенда</label>
@@ -266,7 +272,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 //# sourceMappingURL=exceljs.min.js.map</script>
 <script>
 {
-const SEED={"2026-12":{"2026-11-30": ["Анонс Тижня доброчесності, який щороку проводить Офіс доброчесності НАЗК до Дня боротьби з корупцією (на соцмережі)", "Публікація до Міжнароного дня захисту інформації", "Пост (у соцмережах) у межах акції 16 днів проти насильства", "Публікація за результатами ТТХ та CTF «Resilient Trident 2026» Молдова"], "2026-12-01": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\"", "Публікація про участь у Симпозіумі НАТО з питань стійкості в Римі", "Публікація за результатами ТТХ IRD 5.0 «WinterShield Edition»", "Публікація щодо плану заходів державного контролю у сфері кіберзахисту на 2027 рік"], "2026-12-02": ["Публікація про роботу регіональних підрозділів (найважливіше за листопад)", "Публікація про участь у Jatec конференції", "Публікація про семінар ДКІ зі шведами", "Публікація за підсумками зустрічі CISO Campus з донорами"], "2026-12-03": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\"", "Публікація Держспецзв'язку до Міжнародного дня людей з інвалідністю", "Публікація про зустріч ДКІ зі шведами"], "2026-12-04": ["Привітання Держспецзв'язку з Днем ракетних військ і артилерії ЗСУ", "Публікація про воркшоп у Посольстві Швеція у Варшаві (ДКІ)", "Публікація про навчання CISO Campus з менеджменту СУІБ"], "2026-12-05": ["Публікація Держспецзв'язку до Міжнародного дня волонтерів"], "2026-12-06": ["Привітання Держспецзв'язку з Днем Збройних Сил України"], "2026-12-07": ["Випуск Дайджесту Держспецзв'язку № 48 (64) за період 30.11.2026 – 06.12.2026", "Публікація про тристоронні експертні консультації між Україною, НАТО і Молдовою", "Публікація за результатами участі в OSCE Workshop on International Cyber Diplomacy – Day, Hofburg, Vienna, Austria"], "2026-12-08": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\"", "Публікація про участь у воркшопі в Австрії з питань енергетичної безпеки та захисту критичної інфраструктури (ДКІ)", "Публікація про навчання у CISO Campus за курсом CISO LIDERSHIP"], "2026-12-09": ["Публікація Держспецзв'язку до Міжнароднього дня боротьби проти корупції", "Публікація Держспецзв'язку до Міжнародного дня пам’яті жертв злочину геноциду", "Публікація за результатами участі в Міжнародному Форумі з кібербезпеки InCyber"], "2026-12-10": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\"", "Публікація Держспецзв'язку до Дня захисту прав людини", "Фінальний пост (у соціальних мережах) про завершення акції щодо 16 днів протидії насильству"], "2026-12-11": ["Публікація за результатами стажування «Україна — Люксембург» у Центрі передового досвіду НАТО з питань кіберзахисту (NATO CCDCOE)", "Публікація про проведення у Чемпіонату України з технологічного спорту «CTF 2026»"], "2026-12-12": ["Привітання Держспецзв'язку з Днем Сухопутних військ ЗСУ"], "2026-12-14": ["Випуск Дайджесту Держспецзв'язку № 49 (65) за період 07.12.2026 – 13.12.2026", "Публікація Держспецзв'язку до Дня вшанування учасників ліквідації наслідків аварії на Чорнобильській АЕС (Дня ліквідатора)"], "2026-12-15": ["Випуск інформаційного бюлетеню \"Сигнал\" № 15 (22)", "Публікація про випуск магістрів ІСЗЗІ КПІ ім. І.Сікорського"], "2026-12-16": ["Публікація про участь у курсі \"Інфраструктура НАТО в підтримці планування\"", "Публікація за підсумками участі у круглому столі «Держава та бізнес: роль у розвитку людського капіталу у сфері кібербезпеки»"], "2026-12-17": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\"", "Публікація про навчання у CISO Campus за курсом «Cyber Risk Management and Third-Party Risk»"], "2026-12-18": ["Спеціальний випуск Дайджесту Держспецзв'язку щодо результатів реалізації протягом 2026 року заходів соціального захисту особового складу Держспецзв'язку та членів їх сімей"], "2026-12-21": ["Випуск Дайджесту Держспецзв'язку № 50 (66) за період 14.12.2026 – 20.12.2026", "Публікація, присвяченка 3 річниці Талліннського механізму"], "2026-12-22": ["Публікація Держспецзв'язку до Дня енергетика України"], "2026-12-23": ["Публікація на тему: як обрати роутер", "Перелік забороненого ПЗ та обладнання - підсумки року"], "2026-12-24": ["Публікація Держспецзв'язку до Дня працівників архівних установ України"], "2026-12-25": ["Привітання Голови Держспецзв'язку з Різдвом Христовим", "День працівників урядового фельд’єгерського зв’язку, річниця створення. Публікація на сайті і в соцмережах"], "2026-12-27": ["День ІСЗЗІ КПІ ім. Ігоря Сікорського. 20 років. Публікація на сайті і в соцмережах."], "2026-12-28": ["Випуск Дайджесту Держспецзв'язку № 51 (67) за період 21.12.2026 – 27.12.2026", "Нагородження до Дня ІСЗЗІ КПІ ім. І.Сікорського"], "2026-12-29": ["Новина про навчання у регіонах"], "2026-12-30": ["Кібергороскоп на 2027 рік"], "2027-01-01": ["Привітання Голови Держспецзв'язку з Новим Роком"]}};
+const SEED={"2026-11":{"2026-11-02": ["Випуск Дайджесту Держспецзв'язку № 43 (59) за період 26.10.2026 – 01.11.2026", "Новина за результатами виступу Артема Жиліна під час навчальної програми у Київській торгово-промисловій палаті в межах Місяця кібербезпеки", "Новина за результатами десятої зустрічі Талліннського механізму", "Новина за результатами участі у Міжнародній конференції FORTE 2026"], "2026-11-03": ["Привітання Держспецзв'язку з Днем інженерних військ ЗСУ", "Новина за результатами проведення регіональних навчаннь для керівників з кіберзахисту в органах місцевого самоврядування «Реагування на кіберінциденти» у Львові.", "Новина за підсумками навчання з використання сучасних технологій спостереження за повітряним простором в Німеччині", "Новина за результатами проведення Держспецзв'язку спеціалізованого семінару «Кібербезпека та захист інформації в судах»"], "2026-11-04": ["Новина за підсумками участі у Програмі обміну практичним досвідом у сфері захисту критичної інфраструктури з Чеською Республікою", "Новина за результатами участі фахівців Держспецзв'язку в European Cybersecurity Challenge 2026"], "2026-11-05": ["Новина за результатами участі в фахівців у курсі AI in Cybersecurity: The New Frontier in Defence Strategies"], "2026-11-06": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\"", "Новина з Конференції 2.0. «Гендерний аудит як інструмент гендерно відповідального відновлення»"], "2026-11-08": ["Привітання Держспецзв'язку з Днем Десантно-штурмових військ ЗСУ"], "2026-11-09": ["Випуск Дайджесту Держспецзв'язку № 44 (60) за період 02.11.2026 – 08.11.2026", "Новина за результатами участі фахівців ІСЗЗІ КПІ ім. Ігоря Сікорського” та команди “Milworms” у змаганні з кібербезпеки FlyForge CTF"], "2026-11-10": ["Випуск інормаційного бюлетеню \"Сигнал\" № 13 (20)", "Новина на результатами участі представника Служби у Форумі кібернетичної Америки"], "2026-11-11": ["Новина по участі у European Cybersecurity Skills Conference 2026.", "Новина щодо участі представника Держспецзв’язку в Талліннському цифровому саміті 2026 (Tallinn Digital Summit 2026)"], "2026-11-12": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\"", "Новина за результатами участі Олексія Дорофєєва у щорічній конференції «Fal.Con Europe 2026»"], "2026-11-13": ["Новина за результатами участі фахівців Держспецзв'язку у міжнародному тренінгу TRANSITS I у місті Варшава"], "2026-11-16": ["Випуск Дайджесту Держспецзв'язку № 45 (61) за період 09.11.2026 – 15.10.2026", "Публікація до Дня працівників радіо, телебачення та зв'язку"], "2026-11-17": ["Новина про участь фахівців Держспецзв'язку в урядовій конференції із захисту критичної національної інфраструктури (CNI) та робочих зустрічей з британським Національним центром кібербезпеки (NCSC)"], "2026-11-18": ["Новина за результатами участі представників Держспецзв'язку у форумі ESET European Cybersecurity Day"], "2026-11-19": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\""], "2026-11-20": ["Публікація до Дня захисту дітей", "Новина про участь у курсі «Енергетична безпека» від Європейського коледжу безпеки та оборони (ESDC)"], "2026-11-21": ["Публікація до Дня гідності і свободи"], "2026-11-23": ["Випуск Дайджесту Держспецзв'язку № 46 (62) за період 16.11.2026 – 22.11.2026"], "2026-11-24": ["Новина за результатами узгодження першого раунду кібердіалогу Україна-Німеччина"], "2026-11-25": ["Публікація до Міжнародного дня боротьби за ліквідацію насильства щодо жінок"], "2026-11-26": ["Публікація відповідно до плану інформаційної кампанії \"Шахрай. Гудбай\""], "2026-11-27": ["Збірна публікація про навчання, проведені фахівцями підрозділів Держспецзв'язку у регіонах"], "2026-11-28": ["Публікація до Дня пам'яті жертв голодоморів"], "2026-11-30": ["Випуск Дайджесту Держспецзв'язку № 47 (63) за період 23.11.2026 – 29.11.2026", "Публікація до Міжнародного дня захисту інформації"]}};
 const MN=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
 const MG=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
 const DW=['Понеділок','Вівторок','Середа','Четвер',"П'ятниця",'Субота','Неділя'];
@@ -300,7 +306,7 @@ function guessCat(t){t=t.toLowerCase();
  if(/навчан|семінар|воркшоп|конференц|ттх|ctf|campus|курс|зустріч|круглий|форум|випуск магістр/.test(t))return'event';
  return'';}
 
-let settings=Object.assign({fs:'auto',colors:true,stretch:true,repeat:true,legend:true,recur:{}},JSON.parse(store.get('uikplan:settings')||'{}'));
+let settings=Object.assign({fs:'auto',pages:2,split:'auto',colors:true,stretch:true,repeat:true,legend:true,recur:{}},JSON.parse(store.get('uikplan:settings')||'{}'));
 const saveSettings=()=>store.set('uikplan:settings',JSON.stringify(settings));
 let S,hist=[];
 
@@ -391,7 +397,7 @@ grid.addEventListener('drop',e=>{if(!dragId)return;const day=e.target.closest('.
  if(copy)it={id:uid(),text:src.text,cat:src.cat};else{S.days[f[0]].splice(f[1],1);if(!S.days[f[0]].length)delete S.days[f[0]]}
  const arr=S.days[day.dataset.k]||(S.days[day.dataset.k]=[]);
  // індекс серед видимих (без перетягуваного) відповідає індексу в масиві після вилучення
- let at=i;if(copy&&f[0]===day.dataset.k&&f[1]<=i)at++;arr.splice(Math.min(at,arr.length),0,it);dragId=null;persist();render()});
+ arr.splice(Math.min(i,arr.length),0,it);dragId=null;persist();render()});
 grid.addEventListener('dragend',()=>{dragId=null;clearDrop();document.querySelectorAll('.dragging').forEach(x=>x.classList.remove('dragging'))});
 
 /* категорії */
@@ -465,6 +471,7 @@ async function importXlsx(buf){if(typeof ExcelJS==='undefined')throw new Error('
 
 /* експорт Excel у форматі А3 */
 async function exportXlsx(){if(typeof ExcelJS==='undefined'){toast('Бібліотека Excel не завантажилась');return}
+ const split=fitSheet().split;const ph=[40,0];let pi=0;
  const wb=new ExcelJS.Workbook();
  const ws=wb.addWorksheet(`${MN[S.month]}${S.year}`,{pageSetup:{paperSize:8,orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:1,horizontalCentered:true,margins:{left:.3,right:.3,top:.35,bottom:.35,header:.1,footer:.1}}});
  const CW=30;ws.columns=Array.from({length:7},()=>({width:CW}));
@@ -473,20 +480,24 @@ async function exportXlsx(){if(typeof ExcelJS==='undefined'){toast('Бібліо
  ws.mergeCells(1,1,1,7);const t=ws.getCell(1,1);t.value=title();t.font={name:'Arial',size:16,bold:true};t.alignment={horizontal:'center',vertical:'middle',wrapText:true};ws.getRow(1).height=40;
  let r=3;const W=weeks(S.year,S.month);
  W.forEach((w,wi)=>{
-  if(settings.repeat||wi===0){const row=ws.getRow(r++);DW.forEach((d,c)=>{const x=row.getCell(c+1);x.value=d;x.font={name:'Arial',size:12,bold:true};x.fill=grey;x.border=B;x.alignment={horizontal:'center',vertical:'middle'}});row.height=18}
+  if(split&&wi===split){ws.getRow(r-1).addPageBreak();pi=1}
+  if(settings.repeat||wi===0||(split&&wi===split)){ph[pi]+=18;const row=ws.getRow(r++);DW.forEach((d,c)=>{const x=row.getCell(c+1);x.value=d;x.font={name:'Arial',size:12,bold:true};x.fill=grey;x.border=B;x.alignment={horizontal:'center',vertical:'middle'}});row.height=18}
   const dr=ws.getRow(r++);w.forEach((d,c)=>{const x=dr.getCell(c+1);x.value=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));x.numFmt='dd.mm.yyyy';
-   x.font={name:'Arial',size:12,bold:true,color:{argb:d.getMonth()===S.month?'FF000000':'FF888888'}};x.border=B;x.alignment={horizontal:'center',vertical:'middle'}});dr.height=18;
+   x.font={name:'Arial',size:12,bold:true,color:{argb:d.getMonth()===S.month?'FF000000':'FF888888'}};x.border=B;x.alignment={horizontal:'center',vertical:'middle'}});dr.height=18;ph[pi]+=18;
   const lists=w.map(d=>(S.days[kd(d)]||[]).filter(i=>i.text.trim()));const n=Math.max(2,...lists.map(l=>l.length));
   for(let i=0;i<n;i++){const row=ws.getRow(r++);let lines=1;
    w.forEach((d,c)=>{const x=row.getCell(c+1),it=lists[c][i];x.border=B;x.alignment={vertical:'top',horizontal:'left',wrapText:true};x.font={name:'Arial',size:11};
     if(d.getMonth()!==S.month)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF7F7F7'}};
     if(it){x.value=it.text;const o=catOf(it.cat);if(settings.colors&&it.cat)x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+o.b.slice(1).toUpperCase()}};
      lines=Math.max(lines,it.text.split('\n').reduce((s,p)=>s+Math.max(1,Math.ceil(p.length/(CW*1.12))),0))}});
-   row.height=Math.max(20,lines*14+6)}
+   row.height=Math.max(20,lines*14+6);ph[pi]+=row.height}
  });
  if(settings.colors&&settings.legend){const used=new Set(allItems().map(i=>i.cat));let c=1;r++;
   CATS.filter(x=>x.id&&used.has(x.id)).forEach(o=>{const x=ws.getCell(r,c++);x.value=o.name;x.font={name:'Arial',size:10};x.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF'+o.b.slice(1).toUpperCase()}};x.border=B;x.alignment={wrapText:true,vertical:'middle'}});ws.getRow(r).height=28}
  ws.pageSetup.printArea=`A1:G${r}`;
+ if(split){// при «Вмістити на сторінку» Excel ігнорує ручні розриви, тому задаємо масштаб
+  const wpt=7*((CW*7+5)*.75),sc=Math.floor(Math.min(1147/wpt,790/Math.max(ph[0]+16,ph[1]+40))*100);
+  Object.assign(ws.pageSetup,{fitToPage:false,scale:Math.max(10,Math.min(100,sc))})}
  const buf=await wb.xlsx.writeBuffer();
  download(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`План_виходу_повідомлень_УІК_${MN[S.month].toLowerCase()}_${S.year}.xlsx`)}
 
@@ -513,43 +524,58 @@ $('#rGo').onclick=()=>{const t=$('#rText').value.trim(),ds=recDays();if(!t||!ds.
 
 /* аркуш А3 і друк */
 const MM=96/25.4,AVW=404*MM,AVH=281*MM;
-function buildSheet(sh){sh.innerHTML='';sh.classList.toggle('nocol',!settings.colors);
- const h=document.createElement('div');h.className='st';h.textContent=title();sh.append(h);
- const tb=document.createElement('table');tb.innerHTML='<colgroup>'+'<col>'.repeat(7)+'</colgroup>';const body=document.createElement('tbody');tb.append(body);
- const hdr=()=>{const tr=document.createElement('tr');tr.innerHTML=DW.map(d=>`<th>${d}</th>`).join('');return tr};
- weeks(S.year,S.month).forEach((w,wi)=>{if(settings.repeat||wi===0)body.append(hdr());
-  const dr=document.createElement('tr');dr.className='dr';const ir=document.createElement('tr');ir.className='ir';
-  for(const d of w){const o=d.getMonth()!==S.month;const td=document.createElement('td');td.textContent=dmy(d);if(o)td.className='o';dr.append(td);
-   const ti=document.createElement('td');if(o)ti.className='o';for(const it of (S.days[kd(d)]||[]).filter(i=>i.text.trim())){const x=document.createElement('div');x.className='i';x.textContent=it.text;setCat(x,it.cat);ti.append(x)}ir.append(ti)}
-  body.append(dr,ir)});
- sh.append(tb);
- if(settings.colors&&settings.legend){const used=new Set(allItems().map(i=>i.cat));const lg=document.createElement('div');lg.className='lg';
-  for(const c of CATS.filter(c=>c.id&&used.has(c.id))){const s=document.createElement('span');const i=document.createElement('i');setCat(i,c.id);s.append(i,c.name);lg.append(s)}if(lg.children.length)sh.append(lg)}}
-function fitSheet(){const sh=$('#sheet');buildSheet(sh);sh.style.width=AVW+'px';
- const fits=f=>{sh.style.setProperty('--fs',f+'pt');return sh.scrollHeight<=AVH-3};
- let fs=+settings.fs;if(settings.fs==='auto'){fs=7;for(let f=16;f>=7;f-=.5)if(fits(f)){fs=f;break}}
- sh.style.setProperty('--fs',fs+'pt');const over=sh.scrollHeight>AVH-3;
- if(settings.stretch&&!over){const rows=[...sh.querySelectorAll('tr.ir')];const extra=AVH-4-sh.scrollHeight;const hs=rows.map(r=>r.getBoundingClientRect().height);rows.forEach((r,i)=>r.style.height=(hs[i]+extra/rows.length)+'px')}
- return{fs,over,pages:Math.ceil(sh.scrollHeight/AVH)}}
+let lastSplit=0;
+function weekBody(w,hdr){const tb=document.createElement('tbody');
+ if(hdr){const tr=document.createElement('tr');tr.innerHTML=DW.map(d=>`<th>${d}</th>`).join('');tb.append(tr)}
+ const dr=document.createElement('tr');dr.className='dr';const ir=document.createElement('tr');ir.className='ir';
+ for(const d of w){const o=d.getMonth()!==S.month;const td=document.createElement('td');td.textContent=dmy(d);if(o)td.className='o';dr.append(td);
+  const ti=document.createElement('td');if(o)ti.className='o';for(const it of (S.days[kd(d)]||[]).filter(i=>i.text.trim())){const x=document.createElement('div');x.className='i';x.textContent=it.text;setCat(x,it.cat);ti.append(x)}ir.append(ti)}
+ tb.append(dr,ir);return tb}
+// split = кількість тижнів на першому аркуші
+function buildSheet(sh,split){sh.innerHTML='';sh.classList.toggle('nocol',!settings.colors);
+ const W=weeks(S.year,S.month);const parts=split&&split<W.length?[W.slice(0,split),W.slice(split)]:[W];
+ parts.forEach((ws,pi)=>{const pg=document.createElement('div');pg.className='pg';
+  if(pi===0){const h=document.createElement('div');h.className='st';h.textContent=title();pg.append(h)}
+  const tb=document.createElement('table');tb.innerHTML='<colgroup>'+'<col>'.repeat(7)+'</colgroup>';
+  ws.forEach((w,wi)=>tb.append(weekBody(w,settings.repeat||wi===0)));pg.append(tb);
+  if(pi===parts.length-1&&settings.colors&&settings.legend){const used=new Set(allItems().map(i=>i.cat));const lg=document.createElement('div');lg.className='lg';
+   for(const c of CATS.filter(c=>c.id&&used.has(c.id))){const s=document.createElement('span');const i=document.createElement('i');setCat(i,c.id);s.append(i,c.name);lg.append(s)}if(lg.children.length)pg.append(lg)}
+  sh.append(pg)})}
+function fitSheet(){const sh=$('#sheet');sh.style.width=AVW+'px';const n=weeks(S.year,S.month).length;const two=settings.pages==2&&n>1;
+ const maxH=()=>Math.max(...[...sh.querySelectorAll('.pg')].map(p=>p.offsetHeight));
+ // обираємо місце розриву, за якого обидва аркуші найрівніші
+ const man=+settings.split;const layout=()=>{if(!two){buildSheet(sh,0);return 0}if(man>=1&&man<n){buildSheet(sh,man);return man}let bk=Math.ceil(n/2),bh=Infinity;
+  for(let k=1;k<n;k++){buildSheet(sh,k);const h=maxH();if(h<bh-.5||(Math.abs(h-bh)<=.5&&Math.abs(k-n/2)<Math.abs(bk-n/2))){bh=h;bk=k}}buildSheet(sh,bk);return bk};
+ const set=f=>sh.style.setProperty('--fs',f+'pt');
+ let fs=+settings.fs;
+ if(settings.fs==='auto'){fs=7;for(let f=16;f>=7;f-=.5){set(f);layout();if(maxH()<=AVH-3){fs=f;break}}}
+ set(fs);lastSplit=layout();const over=maxH()>AVH-3;
+ if(settings.stretch&&!over)for(const pg of sh.querySelectorAll('.pg')){const rows=[...pg.querySelectorAll('tr.ir')];const extra=AVH-4-pg.offsetHeight;const hs=rows.map(r=>r.getBoundingClientRect().height),tot=hs.reduce((a,b)=>a+b,0)||1;rows.forEach((r,i)=>r.style.height=(hs[i]+extra*(hs[i]/tot))+'px')}
+ return{fs,over,pages:sh.querySelectorAll('.pg').length,split:lastSplit}}
 function doPrint(){persist();fitSheet();setTimeout(()=>window.print(),50)}
 $('#printB').onclick=doPrint;$('#pvPrint').onclick=doPrint;
 addEventListener('beforeprint',()=>fitSheet());
 
 const oFs=$('#oFs');oFs.innerHTML='<option value="auto">Авто (максимальний, що вміщується)</option>'+[8,8.5,9,9.5,10,10.5,11,11.5,12,13,14,15,16].map(n=>`<option value="${n}">${String(n).replace('.',',')} pt</option>`).join('');
-function preview(){const r=fitSheet();const stage=$('#stage');stage.innerHTML='';
- const pw=420*MM,ph=Math.max(297*MM,$('#sheet').scrollHeight+16*MM);const k=Math.min(1,(stage.clientWidth-36)/pw);
- const box=document.createElement('div');box.className='pbox';box.style.width=pw*k+'px';box.style.height=ph*k+'px';
- const paper=document.createElement('div');paper.className='paper';paper.style.transform=`scale(${k})`;
- const c=$('#sheet').cloneNode(true);c.removeAttribute('id');c.style.width=AVW+'px';paper.append(c);box.append(paper);stage.append(box);
- const info=$('#pvInfo');info.classList.toggle('bad',r.over);info.textContent=r.over?`Не вміщується на один аркуш навіть при ${String(r.fs).replace('.',',')} pt — буде ${r.pages} арк. Зменште шрифт або вимкніть назви днів у кожному тижні.`:`Шрифт ${String(r.fs).replace('.',',')} pt · один аркуш А3`}
-function syncOpts(){oFs.value=String(settings.fs);$('#oCol').checked=settings.colors;$('#oLg').checked=settings.legend;$('#oRep').checked=settings.repeat;$('#oStr').checked=settings.stretch;$('#oLg').disabled=!settings.colors}
-[['oFs','fs','value'],['oCol','colors','checked'],['oLg','legend','checked'],['oRep','repeat','checked'],['oStr','stretch','checked']].forEach(([id,k,p])=>$('#'+id).addEventListener('change',e=>{settings[k]=e.target[p];saveSettings();syncOpts();preview()}));
+function preview(){const r=fitSheet();const stage=$('#stage');stage.innerHTML='';const sh=$('#sheet');
+ const pw=420*MM;const k=Math.min(1,(stage.clientWidth-36)/pw);
+ [...sh.querySelectorAll('.pg')].forEach((pg,i,all)=>{const ph=Math.max(297*MM,pg.offsetHeight+16*MM);
+  if(all.length>1){const l=document.createElement('div');l.className='pnum';l.textContent=i?'Аркуш 2 (зворот)':'Аркуш 1 (лицьовий бік)';stage.append(l)}
+  const box=document.createElement('div');box.className='pbox';box.style.width=pw*k+'px';box.style.height=ph*k+'px';
+  const paper=document.createElement('div');paper.className='paper';paper.style.transform=`scale(${k})`;
+  const c=document.createElement('div');c.className=sh.className;c.style.cssText=sh.style.cssText;c.style.position='static';c.style.width=AVW+'px';c.append(pg.cloneNode(true));
+  paper.append(c);box.append(paper);stage.append(box)});
+ const f=String(r.fs).replace('.',',');const info=$('#pvInfo');info.classList.toggle('bad',r.over);
+ info.textContent=r.over?`Не вміщується навіть при ${f} pt — частина вийде на додаткові аркуші. Зменште шрифт або вимкніть назви днів у кожному тижні.`
+  :r.pages>1?`Шрифт ${f} pt · 2 аркуші А3, розрив після ${r.split}-го тижня. У діалозі друку увімкніть двосторонній друк (переворот по довгому краю).`:`Шрифт ${f} pt · один аркуш А3`}
+function syncOpts(){const n=weeks(S.year,S.month).length;$('#oSp').innerHTML='<option value="auto">Авто</option>'+Array.from({length:n-1},(_,i)=>`<option value="${i+1}">${i+1}-го тижня</option>`).join('');$('#oSp').value=(+settings.split>=1&&+settings.split<n)?String(settings.split):'auto';$('#oSpL').style.display=settings.pages==2?'':'none';$('#oPg').value=String(settings.pages);oFs.value=String(settings.fs);$('#oCol').checked=settings.colors;$('#oLg').checked=settings.legend;$('#oRep').checked=settings.repeat;$('#oStr').checked=settings.stretch;$('#oLg').disabled=!settings.colors}
+[['oPg','pages','value'],['oSp','split','value'],['oFs','fs','value'],['oCol','colors','checked'],['oLg','legend','checked'],['oRep','repeat','checked'],['oStr','stretch','checked']].forEach(([id,k,p])=>$('#'+id).addEventListener('change',e=>{settings[k]=e.target[p];saveSettings();syncOpts();preview()}));
 $('#prevB').onclick=()=>{syncOpts();$('#prev').showModal();requestAnimationFrame(preview)};
 addEventListener('resize',()=>{if($('#prev').open)preview()});
 
 /* старт */
 const last=(store.get('uikplan:last')||'').split('-');const now=new Date();
-let y0=now.getFullYear(),m0=now.getMonth();if(last.length===2&&!isNaN(+last[0])){y0=+last[0];m0=+last[1]}else if(now.getDate()>=20){m0++;if(m0>11){m0=0;y0++}}
+let y0=now.getFullYear(),m0=now.getMonth();if(last.length===2&&!isNaN(+last[0])){y0=+last[0];m0=+last[1]}else if(Object.keys(SEED).length){const p=Object.keys(SEED)[0].split('-');y0=+p[0];m0=p[1]-1}else if(now.getDate()>=20){m0++;if(m0>11){m0=0;y0++}}
 load(y0,m0);
 }
 </script>
